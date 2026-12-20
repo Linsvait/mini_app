@@ -402,6 +402,19 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", "0")
         self.end_headers()
 
+    def _client_ip(self) -> str:
+        peer = self.client_address[0]
+        # Behind a local reverse proxy / tunnel (e.g. cloudflared on the same machine)
+        # take the real client address from its headers so rate limiting is per user.
+        if peer in ("127.0.0.1", "::1"):
+            cf_ip = (self.headers.get("CF-Connecting-IP") or "").strip()
+            if cf_ip:
+                return cf_ip[:64]
+            xff = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+            if xff:
+                return xff[:64]
+        return peer
+
     def _token(self) -> str | None:
         header = self.headers.get("Authorization", "")
         if header.lower().startswith("bearer "):
@@ -503,13 +516,13 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/api/register":
                 data = self._read_json()
-                status, payload = register_user(data, self.client_address[0])
+                status, payload = register_user(data, self._client_ip())
                 self._json(status, payload)
                 return
 
             if path == "/api/login":
                 data = self._read_json()
-                status, payload = login_user(data, self.client_address[0])
+                status, payload = login_user(data, self._client_ip())
                 self._json(status, payload)
                 return
 
