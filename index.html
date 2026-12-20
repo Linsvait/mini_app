@@ -584,6 +584,628 @@
 
   .bottom .btn { flex-shrink: 0; padding: 9px 14px; font-size: 13px; }
 
+  /* ---------- аккаунт ---------- */
+
+  .account-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+    border: 1px solid rgba(255,255,255,.07);
+  }
+
+  .account-id {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .avatar {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    color: #0c1220;
+    background: linear-gradient(135deg, hsl(var(--hue, 220) 85% 72%), hsl(calc(var(--hue, 220) + 38) 80% 56%));
+    box-shadow:
+      0 6px 16px -8px hsl(var(--hue, 220) 85% 60% / .9),
+      inset 0 1px 0 rgba(255,255,255,.45);
+  }
+
+  .avatar.guest {
+    color: #c7d2ea;
+    background: rgba(255,255,255,.07);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  }
+
+  .avatar.sm {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .account-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .account-name {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 190px;
+  }
+
+  .account-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 210px;
+  }
+
+  .account-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  .btn.small { padding: 8px 12px; font-size: 12.5px; border-radius: 10px; }
+
+  .btn.ghost {
+    color: var(--text);
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .13);
+    box-shadow: none;
+    font-weight: 600;
+  }
+
+  .btn:disabled { opacity: .55; cursor: default; filter: none; transform: none; }
+
+  .btn:focus-visible,
+  .icon-btn:focus-visible,
+  .link-btn:focus-visible,
+  .auth-tab:focus-visible,
+  .lb-retry:focus-visible {
+    outline: 2px solid rgba(143, 176, 255, .85);
+    outline-offset: 2px;
+  }
+
+  /* ---------- рейтинг ---------- */
+
+  .panel {
+    position: relative;
+    padding: 14px;
+    border-radius: 18px;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(180deg, rgba(27, 34, 51, .82), rgba(16, 20, 31, .82)) padding-box,
+      linear-gradient(140deg, rgba(122, 162, 255, .4), rgba(255,255,255,.06) 40%, rgba(255, 196, 90, .32)) border-box;
+    box-shadow:
+      0 24px 60px -32px rgba(0, 0, 0, .9),
+      0 0 70px -40px rgba(96, 148, 255, .5);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .panel-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .panel-title .cup {
+    font-size: 15px;
+    filter: drop-shadow(0 0 9px rgba(255, 209, 102, .5));
+  }
+
+  .panel-sub {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .panel-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  .rank-chip {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffe2a0;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 196, 90, .1);
+    border: 1px solid rgba(255, 196, 90, .26);
+    white-space: nowrap;
+  }
+
+  .icon-btn {
+    appearance: none;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.05);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s ease, transform .1s ease;
+  }
+
+  .icon-btn:hover { background: rgba(255,255,255,.1); }
+  .icon-btn:active { transform: scale(.94); }
+  .icon-btn:disabled { cursor: default; opacity: .75; }
+  .icon-btn.spin svg { animation: spin .8s linear infinite; }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .lb-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 318px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(150, 175, 235, .35) transparent;
+  }
+
+  .lb-list::-webkit-scrollbar { width: 6px; }
+  .lb-list::-webkit-scrollbar-thumb { background: rgba(150, 175, 235, .3); border-radius: 99px; }
+
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 5px 8px;
+    border-radius: 11px;
+  }
+
+  .lb-row.me {
+    background: linear-gradient(90deg, rgba(120, 160, 255, .16), rgba(168, 85, 247, .07));
+    box-shadow: inset 0 0 0 1px rgba(140, 175, 255, .28);
+  }
+
+  .lb-me-list {
+    max-height: none;
+    overflow: visible;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px dashed rgba(255, 255, 255, .14);
+  }
+
+  .lb-rank {
+    flex-shrink: 0;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    background: rgba(255,255,255,.045);
+  }
+
+  .lb-row.top1 .lb-rank {
+    color: #2a1c00;
+    background: linear-gradient(180deg, #ffe680, #ffc21a);
+    box-shadow: 0 0 16px -4px rgba(255, 206, 61, .75);
+  }
+
+  .lb-row.top2 .lb-rank {
+    color: #1c2230;
+    background: linear-gradient(180deg, #eef3ff, #aebbd8);
+    box-shadow: 0 0 14px -6px rgba(210, 222, 250, .6);
+  }
+
+  .lb-row.top3 .lb-rank {
+    color: #2c1608;
+    background: linear-gradient(180deg, #f3c39b, #c98252);
+  }
+
+  .lb-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .lb-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lb-games {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .lb-you {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    vertical-align: 1px;
+    color: #cfe0ff;
+    background: rgba(120, 160, 255, .2);
+    border: 1px solid rgba(120, 160, 255, .32);
+  }
+
+  .lb-best {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, #ffffff, #b9cdff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lb-row.me .lb-best,
+  .lb-row.top1 .lb-best {
+    background: linear-gradient(180deg, #fff3cc, #ffc94a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lb-row .lb-best.zero {
+    background: none;
+    color: var(--muted);
+    font-weight: 700;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .lb-skeleton {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 5px 8px;
+  }
+
+  .sk {
+    border-radius: 8px;
+    background: linear-gradient(90deg, rgba(255,255,255,.045) 25%, rgba(255,255,255,.1) 37%, rgba(255,255,255,.045) 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+  }
+
+  .sk.badge { width: 26px; height: 26px; flex-shrink: 0; }
+  .sk.av { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
+  .sk.lines { flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px; background: none; animation: none; }
+  .sk.line { height: 9px; width: 55%; }
+  .sk.line.short { width: 32%; height: 7px; }
+  .sk.score { width: 44px; height: 13px; flex-shrink: 0; }
+
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+
+  .lb-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 18px 10px 14px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .lb-empty .big {
+    font-size: 26px;
+    line-height: 1;
+    filter: drop-shadow(0 0 12px rgba(255, 209, 102, .35));
+  }
+
+  .lb-retry {
+    appearance: none;
+    margin-top: 4px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.06);
+    color: var(--text);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+
+  .lb-retry:hover { background: rgba(255,255,255,.11); }
+
+  /* ---------- модальное окно входа ---------- */
+
+  body.modal-open { overflow: hidden; }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility 0s linear .2s;
+  }
+
+  .modal.show {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .2s ease, visibility 0s;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 7, 13, .72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-card {
+    position: relative;
+    width: min(100%, 372px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 22px 20px 18px;
+    border-radius: 22px;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(180deg, #1a2133, #111624) padding-box,
+      linear-gradient(140deg, rgba(122, 162, 255, .55), rgba(255,255,255,.08) 35%, rgba(168, 85, 247, .45) 70%, rgba(255, 196, 90, .35)) border-box;
+    box-shadow:
+      0 40px 100px -30px rgba(0, 0, 0, .95),
+      0 0 90px -40px rgba(96, 148, 255, .55);
+    transform: translateY(10px) scale(.97);
+    transition: transform .22s cubic-bezier(.2, .8, .3, 1.1);
+  }
+
+  .modal.show .modal-card { transform: none; }
+
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 13px;
+  }
+
+  .auth-tabs {
+    display: inline-flex;
+    padding: 3px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .08);
+  }
+
+  .auth-tab {
+    appearance: none;
+    border: 0;
+    padding: 7px 14px;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+
+  .auth-tab:hover { color: var(--text); }
+
+  .auth-tab[aria-pressed="true"] {
+    color: #0c1220;
+    background: linear-gradient(180deg, #f2f6ff, #c8d8f8);
+    box-shadow: 0 6px 16px -8px rgba(150, 180, 255, .8);
+  }
+
+  .auth-title {
+    margin: 0 0 4px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+
+  .auth-lead {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 11px;
+  }
+
+  .field > span {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .field input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    background: rgba(6, 9, 16, .55);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+
+  .field input::placeholder { color: rgba(139, 148, 171, .65); }
+
+  .field input:focus {
+    border-color: rgba(140, 175, 255, .65);
+    box-shadow: 0 0 0 3px rgba(120, 160, 255, .16);
+    background: rgba(6, 9, 16, .75);
+  }
+
+  .field input.invalid {
+    border-color: rgba(255, 120, 140, .65);
+    box-shadow: 0 0 0 3px rgba(255, 120, 140, .12);
+  }
+
+  .form-msg {
+    margin: 0 0 11px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #ffb3bd;
+    background: rgba(255, 100, 125, .1);
+    border: 1px solid rgba(255, 100, 125, .22);
+  }
+
+  .form-msg.ok {
+    color: #9ff0d2;
+    background: rgba(70, 220, 170, .09);
+    border-color: rgba(70, 220, 170, .22);
+  }
+
+  .auth-submit {
+    width: 100%;
+    margin-top: 2px;
+    padding: 12px 18px;
+    border-radius: 13px;
+    font-size: 14.5px;
+  }
+
+  .auth-switch {
+    margin: 13px 0 0;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .link-btn {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: #a9c2ff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgba(169, 194, 255, .4);
+    text-underline-offset: 2px;
+  }
+
+  .link-btn:hover { color: #d3e2ff; }
+
+  .auth-note {
+    margin: 12px 0 0;
+    padding-top: 11px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.45;
+    color: rgba(139, 148, 171, .8);
+  }
+
+  /* ---------- тост ---------- */
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    z-index: 200;
+    max-width: min(92vw, 360px);
+    padding: 10px 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+    background: rgba(18, 24, 38, .95);
+    border: 1px solid rgba(140, 175, 255, .3);
+    box-shadow:
+      0 18px 44px -18px rgba(0, 0, 0, .9),
+      0 0 30px -14px rgba(96, 148, 255, .55);
+    opacity: 0;
+    transform: translate(-50%, 14px);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.error { border-color: rgba(255, 110, 135, .42); }
+
+  .toast.gold {
+    border-color: rgba(255, 206, 90, .42);
+    box-shadow:
+      0 18px 44px -18px rgba(0, 0, 0, .9),
+      0 0 30px -14px rgba(255, 206, 61, .5);
+  }
+
   @media (max-width: 380px) {
     .logo { font-size: 38px; }
     .score { min-width: 68px; padding: 7px 9px 6px; }
@@ -591,12 +1213,19 @@
     .hint { max-width: 68%; font-size: 12px; }
     .stage { padding: 8px; }
     .corner { width: 15px; height: 15px; }
+    .account-name { max-width: 116px; }
+    .account-sub { max-width: 132px; }
+    .panel { padding: 12px; }
+    .modal-card { padding: 20px 16px 16px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .tile { transition-duration: .01s; }
     .tile.new, .tile.merged { animation: none; }
     .orb, .logo { animation: none; }
+    .sk { animation: none; }
+    .icon-btn.spin svg { animation: none; }
+    .modal, .modal-card, .toast { transition-duration: .01s; }
   }
 </style>
 </head>
@@ -626,6 +1255,20 @@
     </div>
   </header>
 
+  <section class="account-bar" aria-label="Аккаунт">
+    <div class="account-id">
+      <span class="avatar guest" id="avatar" aria-hidden="true">?</span>
+      <div class="account-meta">
+        <span class="account-name" id="account-name">Гость</span>
+        <span class="account-sub" id="account-sub">Войди, чтобы попасть в рейтинг</span>
+      </div>
+    </div>
+    <div class="account-actions">
+      <button class="btn small" type="button" id="auth-open">Войти</button>
+      <button class="btn small ghost" type="button" id="logout-btn" hidden>Выйти</button>
+    </div>
+  </section>
+
   <div class="stage">
     <i class="corner tl" aria-hidden="true"></i>
     <i class="corner tr" aria-hidden="true"></i>
@@ -644,6 +1287,7 @@
         <div class="overlay-actions">
           <button class="btn" type="button" data-restart>Новая игра</button>
           <button class="btn secondary" type="button" id="keep" hidden>Продолжить</button>
+          <button class="btn ghost" type="button" id="overlay-auth" hidden>Попасть в рейтинг</button>
         </div>
       </div>
     </div>
@@ -653,7 +1297,54 @@
     <p class="hint">Стрелки, WASD или свайпы — двигай плитки.<br>Собери плитку <b>2048</b>!</p>
     <button class="btn secondary" type="button" data-restart>Заново</button>
   </footer>
+
+  <section class="panel leaderboard" aria-labelledby="lb-title">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" id="lb-title"><span class="cup" aria-hidden="true">🏆</span> Рейтинг игроков</h2>
+        <p class="panel-sub" id="lb-sub">Лучшие результаты</p>
+      </div>
+      <div class="panel-actions">
+        <span class="rank-chip" id="my-rank" hidden></span>
+        <button class="icon-btn" id="lb-refresh" type="button" aria-label="Обновить рейтинг" title="Обновить">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <ol class="lb-list" id="lb-list"></ol>
+    <ol class="lb-list lb-me-list" id="lb-me" aria-label="Твой результат" hidden></ol>
+    <div class="lb-empty" id="lb-empty" hidden></div>
+  </section>
 </main>
+
+<div class="modal" id="auth-modal" aria-hidden="true" inert>
+  <div class="modal-backdrop" data-auth-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <button class="icon-btn modal-close" type="button" data-auth-close aria-label="Закрыть">✕</button>
+    <div class="auth-tabs" role="group" aria-label="Вход или регистрация">
+      <button class="auth-tab" type="button" id="tab-login" aria-pressed="true" data-auth-mode="login">Вход</button>
+      <button class="auth-tab" type="button" id="tab-register" aria-pressed="false" data-auth-mode="register">Регистрация</button>
+    </div>
+    <h2 class="auth-title" id="auth-title">С возвращением!</h2>
+    <p class="auth-lead" id="auth-lead">Войди, чтобы сохранить рекорд в общем рейтинге.</p>
+    <form id="auth-form" novalidate>
+      <label class="field">
+        <span>Никнейм</span>
+        <input id="auth-nickname" name="nickname" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Например, TileMaster" required>
+      </label>
+      <label class="field">
+        <span>Пароль</span>
+        <input id="auth-password" name="password" type="password" maxlength="128" autocomplete="current-password" placeholder="Минимум 4 символа" required>
+      </label>
+      <p class="form-msg" id="auth-msg" role="alert" hidden></p>
+      <button class="btn auth-submit" id="auth-submit" type="submit">Войти</button>
+    </form>
+    <p class="auth-switch"><span id="auth-switch-text">Нет аккаунта?</span> <button class="link-btn" type="button" id="auth-switch-btn">Зарегистрироваться</button></p>
+    <p class="auth-note">Пароль хранится только в виде хеша. Email не нужен — достаточно никнейма.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
@@ -664,7 +1355,15 @@
   const TILE = (100 - GAP * 5) / 4;      // 21.875%
   const STEP = TILE + GAP;               // 24.375%
   const BEST_KEY = 'mini2048.best';
+  const TOKEN_KEY = 'mini2048.token';
   const MOVE_MS = 130;
+  const LB_LIMIT = 50;
+  const NICK_RE = /^[A-Za-zА-Яа-яЁё0-9_-]{2,20}$/;
+
+  // Адрес API рейтинга. По умолчанию — тот же домен, где запущен server.py.
+  // Если игра открыта со статического хостинга, задай перед этим скриптом
+  // window.MINI2048_API_BASE = 'https://адрес-бэкенда';
+  const API_BASE = String(window.MINI2048_API_BASE || '').replace(/\/+$/, '');
 
   const $ = (id) => document.getElementById(id);
   const boardEl = $('board');
@@ -679,6 +1378,30 @@
   const keepBtn = $('keep');
   const fxEl = $('fx');
 
+  const avatarEl = $('avatar');
+  const accountNameEl = $('account-name');
+  const accountSubEl = $('account-sub');
+  const authOpenBtn = $('auth-open');
+  const logoutBtn = $('logout-btn');
+  const overlayAuthBtn = $('overlay-auth');
+  const lbListEl = $('lb-list');
+  const lbMeEl = $('lb-me');
+  const lbEmptyEl = $('lb-empty');
+  const lbSubEl = $('lb-sub');
+  const lbRefreshBtn = $('lb-refresh');
+  const myRankEl = $('my-rank');
+  const authModal = $('auth-modal');
+  const authForm = $('auth-form');
+  const authTitle = $('auth-title');
+  const authLead = $('auth-lead');
+  const authNickname = $('auth-nickname');
+  const authPassword = $('auth-password');
+  const authMsg = $('auth-msg');
+  const authSubmit = $('auth-submit');
+  const authSwitchText = $('auth-switch-text');
+  const authSwitchBtn = $('auth-switch-btn');
+  const toastEl = $('toast');
+
   const posOf = (i) => (GAP + i * STEP).toFixed(4) + '%';
 
   let grid = [];
@@ -689,6 +1412,27 @@
   let over = false;
   let keepPlaying = false;
   let nextId = 0;
+
+  // Состояние аккаунта и рейтинга.
+  const auth = {
+    token: null,
+    user: null,
+    mode: 'login',
+    busy: false,
+    leaders: [],
+    total: 0,
+    loading: false,
+    loaded: false,
+    error: null,
+    roundSent: 0,       // лучший счёт текущей партии, уже принятый сервером
+    roundInFlight: false,
+  };
+  try { auth.token = localStorage.getItem(TOKEN_KEY) || null; } catch (e) { auth.token = null; }
+
+  let roundSeq = 0;
+  let lbSeq = 0;
+  let toastTimer = 0;
+  let overlayAllowsAuth = false;
 
   const elements = new Map();   // id тайла -> DOM-элемент
   const ghostTimers = new Map(); // id тайла -> таймер удаления "призрака"
@@ -938,10 +1682,11 @@
 
     if (won && !keepPlaying) {
       celebrateWin();
-      showOverlay('2048! 🎉', 'Ты собрал заветную плитку. Продолжаем?', true);
+      showOverlay('2048! 🎉', 'Ты собрал заветную плитку. Продолжаем?', true, false);
     } else if (!movesAvailable()) {
       over = true;
-      showOverlay('Игра окончена', 'Счёт: ' + score + ' · Рекорд: ' + best, false);
+      showOverlay('Игра окончена', 'Счёт: ' + score + ' · Рекорд: ' + best, false, !auth.user);
+      finishRound();
     }
   }
 
@@ -950,6 +1695,7 @@
   function updateHud() {
     scoreEl.textContent = String(score);
     bestEl.textContent = String(best);
+    if (auth.user) renderAccount();
   }
 
   function bumpScore() {
@@ -1039,21 +1785,29 @@
     }
   }
 
-  function showOverlay(title, sub, canContinue) {
+  function showOverlay(title, sub, canContinue, showAuth) {
     overlayTitle.textContent = title;
     overlaySub.textContent = sub;
     keepBtn.hidden = !canContinue;
+    overlayAllowsAuth = !!showAuth;
+    overlayAuthBtn.hidden = !overlayAllowsAuth || !!auth.user;
     overlayEl.classList.toggle('win', canContinue);
     overlayEl.classList.add('show');
     overlayEl.setAttribute('aria-hidden', 'false');
   }
 
   function hideOverlay() {
+    overlayAllowsAuth = false;
     overlayEl.classList.remove('show', 'win');
     overlayEl.setAttribute('aria-hidden', 'true');
   }
 
   function newGame() {
+    finishRound();
+    roundSeq++;
+    auth.roundSent = 0;
+    auth.roundInFlight = false;
+
     grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
     score = 0;
     won = false;
@@ -1095,7 +1849,14 @@
   };
 
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && authModal.classList.contains('show')) {
+      closeAuth();
+      return;
+    }
+    if (authModal.classList.contains('show')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const target = e.target;
+    if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || ''))) return;
     const dir = KEY_DIRS[String(e.key).toLowerCase()];
     if (!dir) return;
     e.preventDefault();
@@ -1139,7 +1900,614 @@
 
     if (!movesAvailable()) {
       over = true;
-      showOverlay('Игра окончена', 'Счёт: ' + score + ' · Рекорд: ' + best, false);
+      showOverlay('Игра окончена', 'Счёт: ' + score + ' · Рекорд: ' + best, false, !auth.user);
+      finishRound();
+    }
+  });
+
+  /* ---------- аккаунт и рейтинг ---------- */
+
+  const AUTH_COPY = {
+    login: {
+      title: 'С возвращением!',
+      lead: 'Войди, чтобы сохранить рекорд в общем рейтинге.',
+      submit: 'Войти',
+      busy: 'Входим…',
+      switchText: 'Нет аккаунта?',
+      switchBtn: 'Зарегистрироваться',
+      autocomplete: 'current-password',
+    },
+    register: {
+      title: 'Создай аккаунт',
+      lead: 'Придумай никнейм и пароль — рекорды будут попадать в общий рейтинг.',
+      submit: 'Зарегистрироваться',
+      busy: 'Создаём аккаунт…',
+      switchText: 'Уже есть аккаунт?',
+      switchBtn: 'Войти',
+      autocomplete: 'new-password',
+    },
+  };
+
+  const fmt = (n) => Math.max(0, Math.round(Number(n) || 0)).toLocaleString('ru-RU');
+
+  function plural(n, one, few, many) {
+    const a = Math.abs(n) % 100;
+    const b = a % 10;
+    if (a > 10 && a < 20) return many;
+    if (b > 1 && b < 5) return few;
+    if (b === 1) return one;
+    return many;
+  }
+
+  const gamesLabel = (n) => fmt(n) + '\u00A0' + plural(n, 'партия', 'партии', 'партий');
+
+  function nickHue(name) {
+    let h = 0;
+    for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+    return h;
+  }
+
+  function paintAvatar(el, name, guest) {
+    if (guest) {
+      el.classList.add('guest');
+      el.textContent = '?';
+      el.style.removeProperty('--hue');
+      return;
+    }
+    el.classList.remove('guest');
+    el.style.setProperty('--hue', String(nickHue(name)));
+    el.textContent = (Array.from(name)[0] || '?').toUpperCase();
+  }
+
+  function toast(message, kind) {
+    toastEl.textContent = message;
+    toastEl.className = 'toast show' + (kind ? ' ' + kind : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.className = 'toast' + (kind ? ' ' + kind : '');
+    }, 3200);
+  }
+
+  function defaultApiError(status) {
+    if (status === 404 || status === 405 || status === 501) {
+      return 'Рейтинг временно недоступен: сервер не подключён.';
+    }
+    if (status === 429) return 'Слишком много попыток. Подожди минуту.';
+    if (status >= 500) return 'Сервер рейтинга приуныл. Попробуй чуть позже.';
+    return 'Не удалось выполнить запрос (' + status + ').';
+  }
+
+  async function api(path, options) {
+    const opts = options || {};
+    const token = Object.prototype.hasOwnProperty.call(opts, 'token') ? opts.token : auth.token;
+    const headers = { Accept: 'application/json' };
+    if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+    if (token) headers.Authorization = 'Bearer ' + token;
+
+    let res;
+    try {
+      res = await fetch(API_BASE + path, {
+        method: opts.method || 'GET',
+        headers,
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+        cache: 'no-store',
+      });
+    } catch (e) {
+      const err = new Error('Нет связи с сервером рейтинга. Проверь соединение и попробуй ещё раз.');
+      err.code = 'network';
+      err.status = 0;
+      throw err;
+    }
+
+    const isJson = (res.headers.get('content-type') || '').indexOf('application/json') !== -1;
+    let data = null;
+    if (isJson) {
+      try { data = await res.json(); } catch (e) { data = null; }
+    }
+
+    if (!res.ok) {
+      const err = new Error((data && typeof data.error === 'string' && data.error) || defaultApiError(res.status));
+      err.code = (data && typeof data.code === 'string' && data.code) || (res.status === 404 ? 'no_backend' : 'http_error');
+      err.status = res.status;
+      throw err;
+    }
+
+    if (data === null) {
+      // Статический хостинг без бэкенда отвечает HTML-страницей (обычно 404).
+      const err = new Error('Рейтинг временно недоступен: сервер не подключён.');
+      err.code = 'no_backend';
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function syncBest(value) {
+    const n = Math.max(0, Math.floor(Number(value) || 0));
+    if (n > best) {
+      best = n;
+      try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
+      bestEl.textContent = String(best);
+    }
+  }
+
+  function applyUser(user) {
+    if (!user) return;
+    auth.user = {
+      id: Number(user.id) || 0,
+      nickname: String(user.nickname || ''),
+      best: Math.max(0, Math.floor(Number(user.best) || 0)),
+      games: Math.max(0, Math.floor(Number(user.games) || 0)),
+      rank: Math.max(1, Math.floor(Number(user.rank) || 1)),
+    };
+    syncBest(auth.user.best);
+    renderAccount();
+  }
+
+  function clearAuth() {
+    auth.token = null;
+    auth.user = null;
+    auth.roundSent = 0;
+    auth.roundInFlight = false;
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    renderAccount();
+    renderLeaderboard();
+  }
+
+  function renderAccount() {
+    overlayAuthBtn.hidden = !overlayAllowsAuth || !!auth.user;
+    const u = auth.user;
+    if (u) {
+      paintAvatar(avatarEl, u.nickname, false);
+      accountNameEl.textContent = u.nickname;
+      accountSubEl.textContent = (u.games === 0 && u.best === 0 && best === 0)
+        ? 'Новичок · сыграй первую партию'
+        : '#' + u.rank + ' в рейтинге · рекорд ' + fmt(Math.max(u.best, best));
+      accountSubEl.title = accountSubEl.textContent;
+      authOpenBtn.hidden = true;
+      logoutBtn.hidden = false;
+      return;
+    }
+    paintAvatar(avatarEl, '', true);
+    accountNameEl.textContent = 'Гость';
+    accountSubEl.textContent = auth.error ? 'Рейтинг временно недоступен' : 'Войди, чтобы попасть в рейтинг';
+    accountSubEl.title = '';
+    authOpenBtn.hidden = false;
+    authOpenBtn.textContent = 'Войти';
+    logoutBtn.hidden = true;
+  }
+
+  function leaderRow(row, me) {
+    const rank = Math.max(1, Math.floor(Number(row.rank) || 1));
+    const nickname = String(row.nickname || '');
+    const isMe = !!(me && me.id && Number(row.id) === Number(me.id));
+    const li = document.createElement('li');
+    li.className = 'lb-row' + (rank <= 3 ? ' top' + rank : '') + (isMe ? ' me' : '');
+
+    const rankEl = document.createElement('span');
+    rankEl.className = 'lb-rank';
+    rankEl.textContent = String(rank);
+
+    const av = document.createElement('span');
+    av.className = 'avatar sm lb-avatar';
+    av.setAttribute('aria-hidden', 'true');
+    paintAvatar(av, nickname || '?', false);
+
+    const main = document.createElement('span');
+    main.className = 'lb-main';
+
+    const nameEl = document.createElement('span');
+    nameEl.className = 'lb-name';
+    nameEl.textContent = nickname;
+    if (isMe) {
+      const you = document.createElement('span');
+      you.className = 'lb-you';
+      you.textContent = 'ты';
+      nameEl.appendChild(you);
+    }
+
+    const gamesEl = document.createElement('span');
+    gamesEl.className = 'lb-games';
+    gamesEl.textContent = gamesLabel(Math.max(0, Math.floor(Number(row.games) || 0)));
+
+    main.append(nameEl, gamesEl);
+
+    const bestValue = Math.max(0, Math.floor(Number(row.best) || 0));
+    const bestCell = document.createElement('span');
+    bestCell.className = 'lb-best' + (bestValue === 0 ? ' zero' : '');
+    bestCell.textContent = bestValue === 0 ? '—' : fmt(bestValue);
+    bestCell.title = bestValue === 0
+      ? 'Пока без очков'
+      : fmt(bestValue) + '\u00A0' + plural(bestValue, 'очко', 'очка', 'очков');
+
+    li.append(rankEl, av, main, bestCell);
+    return li;
+  }
+
+  function skeletonRow() {
+    const li = document.createElement('li');
+    li.className = 'lb-skeleton';
+    li.setAttribute('aria-hidden', 'true');
+
+    const badge = document.createElement('span');
+    badge.className = 'sk badge';
+    const av = document.createElement('span');
+    av.className = 'sk av';
+    const lines = document.createElement('span');
+    lines.className = 'sk lines';
+    const l1 = document.createElement('span');
+    l1.className = 'sk line';
+    const l2 = document.createElement('span');
+    l2.className = 'sk line short';
+    lines.append(l1, l2);
+    const sc = document.createElement('span');
+    sc.className = 'sk score';
+
+    li.append(badge, av, lines, sc);
+    return li;
+  }
+
+  function emptyState(text, error) {
+    const frag = document.createDocumentFragment();
+    const icon = document.createElement('span');
+    icon.className = 'big';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = error ? '⚡' : '🏆';
+    const msg = document.createElement('span');
+    msg.textContent = text;
+    frag.append(icon, msg);
+
+    if (error && error.code !== 'no_backend') {
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'lb-retry';
+      retry.textContent = 'Повторить';
+      retry.addEventListener('click', refreshLeaderboard);
+      frag.appendChild(retry);
+    }
+    return frag;
+  }
+
+  function renderLeaderboard() {
+    const leaders = auth.leaders;
+    const me = auth.user;
+
+    lbRefreshBtn.classList.toggle('spin', auth.loading);
+    lbRefreshBtn.disabled = auth.loading;
+    lbListEl.setAttribute('aria-busy', String(auth.loading));
+
+    if (me) {
+      myRankEl.hidden = false;
+      myRankEl.textContent = (me.games === 0 && me.best === 0) ? 'Новичок' : 'Моё место: #' + me.rank;
+    } else {
+      myRankEl.hidden = true;
+      myRankEl.textContent = '';
+    }
+
+    if (auth.error && leaders.length) {
+      lbSubEl.textContent = 'Нет связи · показаны последние данные';
+    } else if (auth.total > 0) {
+      lbSubEl.textContent = fmt(auth.total) + '\u00A0' + plural(auth.total, 'игрок', 'игрока', 'игроков') + ' в рейтинге';
+    } else if (auth.loaded && !auth.error) {
+      lbSubEl.textContent = 'Пока пусто — самое время начать';
+    } else {
+      lbSubEl.textContent = 'Лучшие результаты игроков';
+    }
+
+    lbListEl.replaceChildren();
+    lbMeEl.replaceChildren();
+    lbEmptyEl.replaceChildren();
+    lbListEl.hidden = true;
+    lbMeEl.hidden = true;
+    lbEmptyEl.hidden = true;
+
+    if (auth.loading && !auth.loaded && !leaders.length) {
+      lbListEl.hidden = false;
+      for (let i = 0; i < 4; i++) lbListEl.appendChild(skeletonRow());
+      return;
+    }
+
+    if (!leaders.length) {
+      if (auth.error) {
+        lbEmptyEl.hidden = false;
+        lbEmptyEl.appendChild(emptyState(auth.error.message || 'Не удалось загрузить рейтинг.', auth.error));
+      } else if (auth.loaded) {
+        lbEmptyEl.hidden = false;
+        lbEmptyEl.appendChild(emptyState(
+          auth.user
+            ? 'Ты первый! Сыграй партию — и твой результат появится в таблице.'
+            : 'Пока никто не набрал очков. Сыграй партию и займи первое место!',
+          null
+        ));
+      }
+      return;
+    }
+
+    lbListEl.hidden = false;
+    for (const row of leaders) lbListEl.appendChild(leaderRow(row, me));
+
+    // Если игрок не попал в видимую часть топ-5 (или в топ-50), показываем его строку отдельно.
+    const TOP_VISIBLE = 5;
+    const myIndex = me ? leaders.findIndex((row) => Number(row.id) === Number(me.id)) : -1;
+    if (me && (myIndex === -1 || myIndex >= TOP_VISIBLE)) {
+      lbMeEl.hidden = false;
+      lbMeEl.appendChild(leaderRow(
+        { id: me.id, nickname: me.nickname, best: me.best, games: me.games, rank: me.rank },
+        me
+      ));
+    }
+  }
+
+  async function refreshLeaderboard() {
+    const seq = ++lbSeq;
+    auth.loading = true;
+    renderLeaderboard();
+
+    try {
+      const data = await api('/api/leaderboard?limit=' + LB_LIMIT);
+      if (seq !== lbSeq) return;
+      auth.leaders = Array.isArray(data.leaders) ? data.leaders : [];
+      auth.total = Math.max(0, Math.floor(Number(data.total) || 0));
+      auth.loaded = true;
+      auth.error = null;
+      if (data.me) {
+        applyUser(data.me);
+      } else if (auth.token) {
+        clearAuth();   // сессия истекла или токен недействителен
+      }
+    } catch (err) {
+      if (seq !== lbSeq) return;
+      auth.error = err;
+      if (err.status === 401) clearAuth();
+    } finally {
+      if (seq === lbSeq) {
+        auth.loading = false;
+        renderLeaderboard();
+        renderAccount();
+      }
+    }
+  }
+
+  async function submitScore(value, reason) {
+    if (!auth.token || !auth.user) return null;
+    const amount = Math.max(0, Math.floor(Number(value) || 0));
+    if (amount <= 0) return null;
+
+    try {
+      const data = await api('/api/score', { method: 'POST', body: { score: amount } });
+      if (data && data.user) applyUser(data.user);
+      if (data && data.personalBest && data.user) {
+        if (reason === 'import') {
+          toast('Рекорд ' + fmt(amount) + ' засчитан · место #' + data.user.rank, 'gold');
+        } else {
+          toast('Личный рекорд! Место #' + data.user.rank + ' в рейтинге', 'gold');
+        }
+      }
+      refreshLeaderboard();
+      return data || null;
+    } catch (err) {
+      if (err.status === 401) {
+        clearAuth();
+        toast('Сессия истекла — войди заново', 'error');
+      } else {
+        toast(err.message || 'Не удалось отправить счёт в рейтинг', 'error');
+      }
+      return null;
+    }
+  }
+
+  // Отправляет результат завершённой партии (game over или нажатие «Заново»).
+  function finishRound() {
+    if (!auth.token || !auth.user || score <= 0 || score <= auth.roundSent || auth.roundInFlight) return;
+    const value = score;
+    const round = roundSeq;
+    auth.roundInFlight = true;
+    submitScore(value, 'game').then((data) => {
+      if (round !== roundSeq) return;
+      auth.roundInFlight = false;
+      if (data) auth.roundSent = Math.max(auth.roundSent, value);
+    });
+  }
+
+  // После входа подтягивает локальный рекорд гостя в аккаунт, если он выше серверного.
+  async function importLocalBest(round) {
+    if (!auth.token || !auth.user) return;
+    const candidate = Math.max(0, Math.floor(best));
+    if (candidate <= 0 || candidate <= auth.user.best) return;
+    const data = await submitScore(candidate, 'import');
+    if (data && round === roundSeq) {
+      // Импортированный рекорд покрывает текущую партию, но не будущие ходы после него.
+      auth.roundSent = Math.max(auth.roundSent, Math.min(candidate, score));
+    }
+  }
+
+  let lastFocused = null;
+
+  function showAuthMsg(text, ok) {
+    authMsg.textContent = text;
+    authMsg.className = 'form-msg' + (ok ? ' ok' : '');
+    authMsg.hidden = false;
+  }
+
+  function hideAuthMsg() {
+    authMsg.hidden = true;
+    authMsg.textContent = '';
+    authMsg.className = 'form-msg';
+  }
+
+  function setAuthBusy(busy) {
+    auth.busy = busy;
+    authSubmit.disabled = busy;
+    authSubmit.textContent = busy ? AUTH_COPY[auth.mode].busy : AUTH_COPY[auth.mode].submit;
+  }
+
+  function setAuthMode(mode) {
+    auth.mode = mode === 'register' ? 'register' : 'login';
+    const copy = AUTH_COPY[auth.mode];
+    authTitle.textContent = copy.title;
+    authLead.textContent = copy.lead;
+    authSwitchText.textContent = copy.switchText;
+    authSwitchBtn.textContent = copy.switchBtn;
+    authPassword.setAttribute('autocomplete', copy.autocomplete);
+    document.querySelectorAll('[data-auth-mode]').forEach((tab) => {
+      tab.setAttribute('aria-pressed', String(tab.dataset.authMode === auth.mode));
+    });
+    authSubmit.textContent = auth.busy ? copy.busy : copy.submit;
+    authNickname.classList.remove('invalid');
+    authPassword.classList.remove('invalid');
+    hideAuthMsg();
+  }
+
+  function openAuth(mode) {
+    if (auth.user) return;
+    lastFocused = document.activeElement;
+    setAuthMode(mode || 'login');
+    authModal.inert = false;
+    authModal.classList.add('show');
+    authModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    window.setTimeout(() => authNickname.focus(), 60);
+  }
+
+  function closeAuth() {
+    if (!authModal.classList.contains('show')) return;
+    authModal.classList.remove('show');
+    authModal.setAttribute('aria-hidden', 'true');
+    authModal.inert = true;
+    document.body.classList.remove('modal-open');
+    authPassword.value = '';
+    authNickname.classList.remove('invalid');
+    authPassword.classList.remove('invalid');
+    hideAuthMsg();
+    if (lastFocused && lastFocused.offsetParent !== null && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+    }
+    lastFocused = null;
+  }
+
+  async function handleAuthSubmit(e) {
+    e.preventDefault();
+    if (auth.busy) return;
+
+    const mode = auth.mode;
+    const rawNick = authNickname.value;
+    const nickname = (typeof rawNick.normalize === 'function' ? rawNick.normalize('NFKC') : rawNick).trim();
+    const password = authPassword.value;
+
+    authNickname.classList.remove('invalid');
+    authPassword.classList.remove('invalid');
+    hideAuthMsg();
+
+    if (!NICK_RE.test(nickname)) {
+      authNickname.classList.add('invalid');
+      showAuthMsg('Никнейм: 2–20 символов — буквы, цифры, «_» или «-».');
+      authNickname.focus();
+      return;
+    }
+    if (password.length < 4 || password.length > 128) {
+      authPassword.classList.add('invalid');
+      showAuthMsg('Пароль должен быть от 4 до 128 символов.');
+      authPassword.focus();
+      return;
+    }
+
+    setAuthBusy(true);
+    let data;
+    try {
+      data = await api(mode === 'register' ? '/api/register' : '/api/login', {
+        method: 'POST',
+        body: { nickname, password },
+        token: null,
+      });
+      if (!data || typeof data.token !== 'string' || !data.user) {
+        throw new Error('Сервер вернул неожиданный ответ. Попробуй ещё раз.');
+      }
+    } catch (err) {
+      if (err.status === 401) {
+        showAuthMsg('Неверный никнейм или пароль.');
+        authPassword.classList.add('invalid');
+        authPassword.focus();
+        authPassword.select();
+      } else {
+        showAuthMsg(err.message || 'Не получилось. Попробуй ещё раз.');
+      }
+      setAuthBusy(false);
+      return;
+    }
+
+    auth.token = data.token;
+    try { localStorage.setItem(TOKEN_KEY, data.token); } catch (err) {}
+    auth.roundSent = 0;
+    auth.roundInFlight = false;
+    auth.error = null;
+    applyUser(data.user);
+
+    const round = roundSeq;
+    const willImport = best > auth.user.best;
+    closeAuth();
+    authPassword.value = '';
+    setAuthBusy(false);
+
+    if (willImport) {
+      importLocalBest(round);
+    } else {
+      toast(mode === 'register' ? 'Аккаунт создан! Ты в рейтинге.' : 'С возвращением, ' + auth.user.nickname + '!');
+    }
+    refreshLeaderboard();
+  }
+
+  function logout() {
+    const token = auth.token;
+    if (!token) return;
+    clearAuth();
+    toast('Ты вышел из аккаунта');
+    fetch(API_BASE + '/api/logout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: '{}',
+      keepalive: true,
+    }).catch(() => {});
+    refreshLeaderboard();
+  }
+
+  authOpenBtn.addEventListener('click', () => openAuth('login'));
+  overlayAuthBtn.addEventListener('click', () => openAuth('register'));
+  logoutBtn.addEventListener('click', logout);
+  lbRefreshBtn.addEventListener('click', refreshLeaderboard);
+
+  document.querySelectorAll('[data-auth-mode]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      if (auth.busy || tab.dataset.authMode === auth.mode) return;
+      setAuthMode(tab.dataset.authMode);
+    });
+  });
+
+  authSwitchBtn.addEventListener('click', () => {
+    if (auth.busy) return;
+    setAuthMode(auth.mode === 'login' ? 'register' : 'login');
+    authNickname.focus();
+  });
+
+  authForm.addEventListener('submit', handleAuthSubmit);
+
+  authModal.querySelectorAll('[data-auth-close]').forEach((el) => {
+    el.addEventListener('click', closeAuth);
+  });
+
+  authModal.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const focusables = Array.from(
+      authModal.querySelectorAll('button:not([disabled]), input:not([disabled])')
+    ).filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
     }
   });
 
@@ -1153,6 +2521,9 @@
 
   bestEl.textContent = String(best);
   newGame();
+  renderAccount();
+  renderLeaderboard();
+  refreshLeaderboard();
 })();
 </script>
 </body>
