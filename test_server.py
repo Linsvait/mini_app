@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Integration tests for server.py (stdlib only).
+"""Integration tests for server.py (stdlib only, in-memory store).
 
 Run:
     python -m unittest -v test_server.py
@@ -7,32 +7,132 @@ Run:
 
 from __future__ import annotations
 
+import gzip
+import hashlib
+import hmac
 import json
-import os
-import sqlite3
-import tempfile
 import threading
+import time
 import unittest
 import urllib.error
+import urllib.parse
 import urllib.request
-from pathlib import Path
+from datetime import datetime, timezone
 
-_TMP = tempfile.TemporaryDirectory(prefix="mini2048-test-")
-os.environ["DB_PATH"] = str(Path(_TMP.name) / "test.db")
+import server
 
-import server  # noqa: E402  (imported after DB_PATH is set)
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+class MemoryStore:
+    """In-memory implementation of the store interface used by server.py."""
+
+    def __init__(self):
+        self.rows: list[dict] = []
+        self.next_id = 1
+        self.lock = threading.RLock()
+
+    def create_player(self, telegram_id: int, nickname: str) -> dict:
+        with self.lock:
+            key = nickname.lower()
+            if any(int(row["telegram_id"]) == int(telegram_id) for row in self.rows):
+                raise server.SupabaseError(409, "23505", "duplicate telegram_id")
+            if any(row["nickname_key"] == key for row in self.rows):
+                raise server.SupabaseError(409, "23505", "duplicate nickname_key")
+            stamp = now_iso()
+            row = {
+                "id": self.next_id,
+                "telegram_id": int(telegram_id),
+                "nickname": nickname,
+                "nickname_key": key,
+                "best_score": 0,
+                "games": 0,
+                "created_at": stamp,
+                "updated_at": stamp,
+            }
+            self.next_id += 1
+            self.rows.append(row)
+            return dict(row)
+
+    def get_player_by_id(self, player_id: int) -> dict | None:
+        with self.lock:
+            for row in self.rows:
+                if row["id"] == int(player_id):
+                    return dict(row)
+        return None
+
+    def get_player_by_telegram_id(self, telegram_id: int) -> dict | None:
+        with self.lock:
+            for row in self.rows:
+                if row["telegram_id"] == int(telegram_id):
+                    return dict(row)
+        return None
+
+    def get_player_by_nickname_key(self, nickname_key: str) -> dict | None:
+        with self.lock:
+            for row in self.rows:
+                if row["nickname_key"] == nickname_key:
+                    return {"id": row["id"]}
+        return None
+
+    def update_player(self, player_id: int, fields: dict) -> dict:
+        with self.lock:
+            for row in self.rows:
+                if row["id"] == int(player_id):
+                    row.update(fields)
+                    row["updated_at"] = now_iso()
+                    return dict(row)
+        raise server.SupabaseError(404, "not_found", "player not found")
+
+    def list_leaderboard(self, limit: int) -> list[dict]:
+        with self.lock:
+            rows = sorted(
+                self.rows,
+                key=lambda row: (-row["best_score"], row["nickname_key"]),
+            )
+            return [dict(row) for row in rows[: int(limit)]]
+
+    def count_players(self) -> int:
+        with self.lock:
+            return len(self.rows)
+
+    def rank_of(self, player: dict) -> int:
+        with self.lock:
+            best = player["best_score"]
+            key = player["nickname_key"]
+            before = sum(
+                1
+                for row in self.rows
+                if row["best_score"] > best
+                or (row["best_score"] == best and row["nickname_key"] < key)
+            )
+            return before + 1
+
+    def health(self) -> None:
+        return None
+
+
+def sign_init_data(user: dict, bot_token: str, auth_date: int | None = None) -> str:
+    fields = {
+        "auth_date": str(int(time.time()) if auth_date is None else auth_date),
+        "query_id": "AAHdF6IQAAAAAN0XohDhrOrc",
+        "user": json.dumps(user, ensure_ascii=False, separators=(",", ":")),
+    }
+    data_check = "\n".join(f"{key}={fields[key]}" for key in sorted(fields))
+    secret = hmac.new(b"WebAppData", bot_token.encode("utf-8"), hashlib.sha256).digest()
+    fields["hash"] = hmac.new(secret, data_check.encode("utf-8"), hashlib.sha256).hexdigest()
+    return urllib.parse.urlencode(fields)
 
 
 class ServerTestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        import logging
-
         class QuietHandler(server.Handler):
             def log_message(self, format, *args):  # noqa: A002
                 pass
 
-        server.init_db()
         cls.httpd = server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
         cls.httpd.daemon_threads = True
         cls.port = cls.httpd.server_address[1]
@@ -45,18 +145,13 @@ class ServerTestCase(unittest.TestCase):
         cls.httpd.shutdown()
         cls.httpd.server_close()
         cls.thread.join(timeout=5)
-        _TMP.cleanup()
 
     def setUp(self) -> None:
-        conn = sqlite3.connect(server.DB_PATH)
-        try:
-            conn.execute("DELETE FROM sessions")
-            conn.execute("DELETE FROM users")
-            conn.execute("DELETE FROM sqlite_sequence")
-            conn.commit()
-        finally:
-            conn.close()
+        server.STORE = MemoryStore()
+        server.APP_SECRET = "unit-test-secret-not-for-production"
+        server.TELEGRAM_BOT_TOKEN = ""
         server.AUTH_LIMIT = server.RateLimiter(1000, 60)
+        server.TELEGRAM_LIMIT = server.RateLimiter(1000, 60)
 
     # ------------------------------------------------------------ helpers --
 
@@ -105,7 +200,18 @@ class ServerTestCase(unittest.TestCase):
         self.assertEqual(status, 404)
         self.assertEqual(payload["code"], "not_found")
 
-    def test_register_returns_session_and_hashes_password(self):
+    def test_static_html_gzip(self):
+        req = urllib.request.Request(self.base + "/", headers={"Accept-Encoding": "gzip"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers.get("Content-Encoding"), "gzip")
+            self.assertIn("Accept-Encoding", resp.headers.get("Vary", ""))
+            raw = resp.read()
+        body = gzip.decompress(raw).decode("utf-8")
+        self.assertIn("2048", body)
+        self.assertLess(len(raw), len(body.encode("utf-8")))
+
+    def test_register_returns_token_and_user(self):
         token, user = self.register("Игрок_1", "secret1")
         self.assertTrue(token)
         self.assertEqual(user["nickname"], "Игрок_1")
@@ -113,11 +219,9 @@ class ServerTestCase(unittest.TestCase):
         self.assertEqual(user["games"], 0)
         self.assertEqual(user["rank"], 1)
 
-        conn = sqlite3.connect(server.DB_PATH)
-        stored = conn.execute("SELECT password_hash FROM users").fetchone()[0]
-        conn.close()
-        self.assertNotIn("secret1", stored)
-        self.assertTrue(stored.startswith(("scrypt$", "pbkdf2$")))
+        stored = server.STORE.rows[0]
+        self.assertNotIn("password", stored)
+        self.assertEqual(stored["telegram_id"], server.web_telegram_id("игрок_1", "secret1"))
 
     def test_register_validation(self):
         cases = [
@@ -143,7 +247,7 @@ class ServerTestCase(unittest.TestCase):
             self.assertEqual(status, 409, payload)
             self.assertEqual(payload["code"], "nickname_taken")
 
-    def test_login_me_and_logout(self):
+    def test_login_and_me(self):
         token, user = self.register("Ник_Тест", "пароль123")
 
         status, payload, _ = self.request("GET", "/api/me", token=token)
@@ -153,6 +257,9 @@ class ServerTestCase(unittest.TestCase):
         status, payload, _ = self.request("GET", "/api/me")
         self.assertEqual(status, 401)
         self.assertEqual(payload["code"], "unauthorized")
+
+        status, payload, _ = self.request("GET", "/api/me", token="garbage.token")
+        self.assertEqual(status, 401)
 
         status, payload, _ = self.request(
             "POST", "/api/login", {"nickname": "ник_тест", "password": "пароль123"}
@@ -173,12 +280,28 @@ class ServerTestCase(unittest.TestCase):
 
         status, payload, _ = self.request("POST", "/api/logout", {}, token=token)
         self.assertEqual(status, 200)
-        status, _, _ = self.request("GET", "/api/me", token=token)
-        self.assertEqual(status, 401)
-
-        # Second session from login is still valid.
+        self.assertTrue(payload["ok"])
         status, _, _ = self.request("GET", "/api/me", token=token2)
         self.assertEqual(status, 200)
+
+    def test_token_tampering_and_expiry(self):
+        self.register("TokenGuy", "secret1")
+        player_id = server.STORE.rows[0]["id"]
+        token = server.issue_token(player_id)
+        self.assertEqual(server.token_player_id(token), player_id)
+
+        payload_b64, sig = token.split(".")
+        tampered_sig = sig[:-1] + ("A" if sig[-1] != "A" else "B")
+        self.assertIsNone(server.token_player_id(payload_b64 + "." + tampered_sig))
+        self.assertIsNone(server.token_player_id("not-a-token"))
+        self.assertIsNone(server.token_player_id(None))
+
+        old_secret = server.APP_SECRET
+        try:
+            server.APP_SECRET = "another-secret"
+            self.assertIsNone(server.token_player_id(token))
+        finally:
+            server.APP_SECRET = old_secret
 
     def test_score_submission(self):
         token, _ = self.register("Scorer", "secret1")
@@ -208,6 +331,12 @@ class ServerTestCase(unittest.TestCase):
         self.assertEqual(payload["user"]["best"], 120)
         self.assertEqual(payload["user"]["games"], 3)
         self.assertFalse(payload["personalBest"])
+
+        status, payload, _ = self.request("POST", "/api/score", {"score": 500}, token=token)
+        self.assertEqual(status, 200, payload)
+        self.assertEqual(payload["user"]["best"], 500)
+        self.assertEqual(payload["user"]["games"], 4)
+        self.assertTrue(payload["personalBest"])
 
     def test_leaderboard_order_rank_and_me(self):
         t_ann, _ = self.register("Ann", "secret1")
@@ -274,16 +403,60 @@ class ServerTestCase(unittest.TestCase):
         self.assertEqual(status, 204)
         self.assertEqual(headers.get("Access-Control-Allow-Origin"), "*")
 
-    def test_password_verification_with_pbkdf2_hash(self):
-        import hashlib
+    def test_telegram_login_and_nickname_fallback(self):
+        server.TELEGRAM_BOT_TOKEN = "123456:test-bot-token"
+        tg_user = {
+            "id": 987654321,
+            "first_name": "Иван",
+            "last_name": "Петров",
+            "username": "ivan_p",
+        }
+        init_data = sign_init_data(tg_user, server.TELEGRAM_BOT_TOKEN)
 
-        salt = b"0123456789abcdef"
-        digest = hashlib.pbkdf2_hmac("sha256", b"secret1", salt, 1000, dklen=32)
-        stored = f"pbkdf2$1000${salt.hex()}${digest.hex()}"
-        self.assertTrue(server.verify_password("secret1", stored))
-        self.assertFalse(server.verify_password("wrong", stored))
-        self.assertFalse(server.verify_password("secret1", "garbage"))
-        self.assertFalse(server.verify_password("secret1", "scrypt$bad"))
+        status, payload, _ = self.request("POST", "/api/telegram", {"initData": init_data})
+        self.assertEqual(status, 200, payload)
+        self.assertEqual(payload["user"]["nickname"], "ivan_p")
+        token = payload["token"]
+        first_id = payload["user"]["id"]
+
+        status, me, _ = self.request("GET", "/api/me", token=token)
+        self.assertEqual(status, 200)
+        self.assertEqual(me["user"]["id"], first_id)
+
+        # Repeated login returns the same player even if profile fields changed.
+        tg_user2 = dict(tg_user, username="changed_name")
+        status, payload2, _ = self.request(
+            "POST", "/api/telegram", {"initData": sign_init_data(tg_user2, server.TELEGRAM_BOT_TOKEN)}
+        )
+        self.assertEqual(status, 200, payload2)
+        self.assertEqual(payload2["user"]["id"], first_id)
+        self.assertEqual(payload2["user"]["nickname"], "ivan_p")
+
+        # A different Telegram user with the same username gets a free variant.
+        other = {"id": 111222333, "first_name": "Ivan", "username": "ivan_p"}
+        status, other_payload, _ = self.request(
+            "POST", "/api/telegram", {"initData": sign_init_data(other, server.TELEGRAM_BOT_TOKEN)}
+        )
+        self.assertEqual(status, 200, other_payload)
+        self.assertNotEqual(other_payload["user"]["id"], first_id)
+        self.assertNotEqual(other_payload["user"]["nickname"], "ivan_p")
+        self.assertTrue(other_payload["user"]["nickname"].startswith("ivan_p_"))
+
+        # Invalid signature / expired auth_date / unconfigured bot token.
+        bad = init_data.replace("hash=", "hash=0")
+        status, payload, _ = self.request("POST", "/api/telegram", {"initData": bad})
+        self.assertEqual(status, 401, payload)
+        self.assertEqual(payload["code"], "invalid_telegram_auth")
+
+        old = sign_init_data(tg_user, server.TELEGRAM_BOT_TOKEN, auth_date=int(time.time()) - 90000)
+        status, payload, _ = self.request("POST", "/api/telegram", {"initData": old})
+        self.assertEqual(status, 401, payload)
+        self.assertEqual(payload["code"], "telegram_auth_expired")
+
+        server.TELEGRAM_BOT_TOKEN = ""
+        status, payload, _ = self.request("POST", "/api/telegram", {"initData": init_data})
+        self.assertEqual(status, 503, payload)
+        self.assertEqual(payload["code"], "telegram_not_configured")
 
 
 if __name__ == "__main__":

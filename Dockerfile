@@ -4,10 +4,8 @@ WORKDIR /app
 COPY server.py index.html ./
 
 ENV PORT=8000 \
-    HOST=0.0.0.0 \
-    DB_PATH=/data/leaderboard.db
+    HOST=0.0.0.0
 
-VOLUME ["/data"]
 EXPOSE 8000
 
 CMD ["python", "server.py"]

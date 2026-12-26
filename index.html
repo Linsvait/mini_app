@@ -1346,8 +1346,12 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- Адрес API рейтинга для статического хостинга (GitHub Pages). -->
-<script>window.MINI2048_API_BASE = 'https://4r18lz-ip-95-188-171-62.tunnelmole.net';</script>
+<!-- Адрес API рейтинга: на GitHub Pages — туннель к server.py, локально — тот же origin. -->
+<script>
+if (location.hostname === 'linsvait.github.io') {
+  window.MINI2048_API_BASE = 'https://chho1g-ip-5-136-227-55.tunnelmole.net';
+}
+</script>
 
 <script>
 (() => {
@@ -2324,6 +2328,75 @@
     }
   }
 
+  // Telegram Mini App передаёт launch-параметры в hash (#tgWebAppData=...).
+  // Внешний telegram-web-app.js не обязателен: читаем initData и шлём ready/expand напрямую.
+  function telegramInitData() {
+    try {
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
+        return window.Telegram.WebApp.initData;
+      }
+    } catch (e) {}
+    try {
+      const hash = String(location.hash || '').replace(/^#/, '');
+      if (!hash) return '';
+      return new URLSearchParams(hash).get('tgWebAppData') || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function telegramPostEvent(eventType, data) {
+    try {
+      const payload = data || {};
+      if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === 'function') {
+        window.TelegramWebviewProxy.postEvent(eventType, JSON.stringify(payload));
+        return;
+      }
+      if (window.Telegram && window.Telegram.WebView && typeof window.Telegram.WebView.postEvent === 'function') {
+        window.Telegram.WebView.postEvent(eventType, payload);
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(JSON.stringify({ eventType, eventData: payload }), '*');
+      }
+    } catch (e) {}
+  }
+
+  // Вход через Telegram Mini App: backend проверяет подпись initData.
+  async function initTelegramAuth() {
+    const initData = telegramInitData();
+    if (!initData) return;
+    telegramPostEvent('web_app_ready');
+    telegramPostEvent('web_app_expand');
+    try {
+      const data = await api('/api/telegram', {
+        method: 'POST',
+        body: { initData },
+        token: null,
+      });
+      if (!data || typeof data.token !== 'string' || !data.user) return;
+      auth.token = data.token;
+      try { localStorage.setItem(TOKEN_KEY, data.token); } catch (e) {}
+      auth.roundSent = 0;
+      auth.roundInFlight = false;
+      auth.error = null;
+      applyUser(data.user);
+      const round = roundSeq;
+      if (best > auth.user.best) {
+        importLocalBest(round);
+      } else {
+        toast('Привет, ' + auth.user.nickname + '!', 'gold');
+      }
+      refreshLeaderboard();
+    } catch (err) {
+      // Если Telegram-вход ещё не настроен на сервере, просто остаёмся в обычном режиме.
+      if (err && err.code !== 'telegram_not_configured') {
+        auth.error = err;
+        renderAccount();
+      }
+    }
+  }
+
   let lastFocused = null;
 
   function showAuthMsg(text, ok) {
@@ -2527,6 +2600,7 @@
   renderAccount();
   renderLeaderboard();
   refreshLeaderboard();
+  initTelegramAuth();
 })();
 </script>
 </body>
